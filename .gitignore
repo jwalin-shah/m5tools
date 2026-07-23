@@ -5,3 +5,9 @@ m5mon/m5mon
 /.cocoindex_code/
 .tldr/
 .tldrignore
+*.pem
+credentials.json
+*_rsa
+.netrc
+.env.*
+.env
