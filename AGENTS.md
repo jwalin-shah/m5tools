@@ -84,3 +84,14 @@ unit tests, integration tests, or CI.
   and reinstallation.
 - **No m5mon LaunchAgent.** m5mon is not a daemon -- there is no plist for it.
   The `launchd/` directory only contains m5fand and m5logd.
+
+## Agent skills
+
+### Issue tracker
+GitHub Issues for `jwalinshah/m5tools`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+Default label vocabulary: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+Single-context: CLAUDE.md + docs/adr/. See `docs/agents/domain.md`.
