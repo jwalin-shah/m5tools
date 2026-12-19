@@ -1,10 +1,20 @@
-# m5tools
+# M5 Tools · Apple Silicon telemetry
 
-C99 + Go hardware monitoring and control daemons for Apple Silicon Macs (M5 Pro):
-a root fan-control daemon, a delta-encoded binary telemetry logger, and an
-interactive terminal monitor. Deployed as `launchd` jobs on the captain's
-MacBook Pro. See `wayfinder/map.md` for the living project map and
-`AGENTS.md` for agent operating notes.
+I built three tools to answer different questions about my M5 Pro. [m5mon](m5mon/main.go) shows what is happening now. [m5logd](m5logd/main.c) keeps a compact history. [m5fand](m5fand/main.c) controls the fans separately and requires elevated privileges.
+
+## What earns a log entry?
+
+Suppose the last recorded CPU temperature was 58 °C and the GPU reading stays constant. The logger compares integer temperatures with the **last recorded value**. The example below shows why two small changes can produce one record.
+
+| CPU reading | Change from last record | Logger decision |
+| --- | --- | --- |
+| 59 °C | +1 °C | Skip the temperature record |
+| 60 °C | +2 °C | Write the CPU and GPU pair |
+| 61 °C | +1 °C | Skip because 60 °C is now the reference |
+
+The fan channel uses the same idea with a 100 RPM threshold. When either fan crosses it, the logger writes both speeds. Other channels have their own rules.
+
+[Build and check the tools](#build--test) · [Inspect the sampling loop](m5logd/main.c#L198-L215)
 
 ## Architecture & Dataflow
 
